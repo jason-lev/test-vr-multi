@@ -2,6 +2,7 @@ using UnityEngine;
 using Unity.Netcode;
 using System.Security.Cryptography;
 using System;
+using Movella.Xsens.Editor;
 
 public struct NetworkHumanPose : INetworkSerializable, IEquatable<NetworkHumanPose>
 {
@@ -62,13 +63,21 @@ public class XSensAnimatorStreamer : NetworkBehaviour
     public HumanPoseHandler humanPoseHandler;
     public Animator animator;
     public NetworkVariable<ulong> id;
+    public GameObject avatar;
+    [SerializeField] private MonoBehaviour xsensDevice;
     void Start()
     {
         humanPoseHandler = new HumanPoseHandler(animator.avatar, animator.transform);
         // humanPose.Value = new HumanPose();
 
         if(IsOwner)
+        {
             id.Value = NetworkObject.NetworkObjectId;
+            xsensDevice.enabled = true;
+        } else
+        {
+            avatar.transform.position = Vector3.zero;
+        }
     }
 
     HumanPose NetworkHPtoHP(NetworkHumanPose orig)
@@ -109,4 +118,8 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             humanPoseHandler.SetHumanPose(ref temp);
         }
     }
+}
+
+internal class XsensDevice
+{
 }
