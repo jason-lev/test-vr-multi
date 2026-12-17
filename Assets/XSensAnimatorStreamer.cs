@@ -64,6 +64,7 @@ public class XSensAnimatorStreamer : NetworkBehaviour
     public HumanPoseHandler humanPoseHandler;
     public Animator animator;
     public Animator[] humanAnimators;
+    public GameObject[] humanObjects;
     public NetworkVariable<ulong> id;
     public GameObject avatar;
     [SerializeField] private MonoBehaviour[] xsensScripts;
@@ -86,7 +87,11 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             avatarID.Value = 0;
         } else
         {
-            avatar.transform.position = UnityEngine.Vector3.zero;
+            avatar.transform.localPosition = UnityEngine.Vector3.zero;
+            foreach(GameObject h in humanObjects)
+            {
+                h.transform.localPosition = UnityEngine.Vector3.zero;
+            }
             foreach(MonoBehaviour mb in xsensScripts)
             {
                 mb.enabled = false;   
@@ -149,7 +154,7 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             // Debug.Log("This thing is " + id.Value + " and I am NOT the father");
 
             humanPoseHandler.SetHumanPose(ref temp);
-            
+
             for(int i = 0; i < avatarMeshes.Length; ++i)
             {
                 avatarMeshes[i].SetActive(i == avatarID.Value);

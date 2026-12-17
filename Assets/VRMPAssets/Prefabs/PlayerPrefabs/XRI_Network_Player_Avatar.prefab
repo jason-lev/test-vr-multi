@@ -568,6 +568,9 @@ MonoBehaviour:
   humanAnimators:
   - {fileID: 5977828170654614891}
   - {fileID: 7825573668246326618}
+  humanObjects:
+  - {fileID: 3928919042542492542}
+  - {fileID: 3544888925635251610}
   id:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
