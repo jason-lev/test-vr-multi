@@ -63,25 +63,34 @@ public class XSensAnimatorStreamer : NetworkBehaviour
     public NetworkVariable<NetworkHumanPose> humanPose = new NetworkVariable<NetworkHumanPose>();
     public HumanPoseHandler humanPoseHandler;
     public Animator animator;
+    public Animator[] humanAnimators;
     public NetworkVariable<ulong> id;
     public GameObject avatar;
-    [SerializeField] private MonoBehaviour xsensDevice;
+    [SerializeField] private MonoBehaviour[] xsensScripts;
     public GameObject[] avatarMeshes;
     public GameObject[] avatarMeshHeadBones;
     public NetworkVariable<int> avatarID; // mesh
     void Start()
     {
         humanPoseHandler = new HumanPoseHandler(animator.avatar, animator.transform);
+        humanPoseHandler = new HumanPoseHandler(humanAnimators[0].avatar, humanAnimators[0].transform);
         // humanPose.Value = new HumanPose();
 
         if(IsOwner)
         {
             id.Value = NetworkObject.NetworkObjectId;
-            xsensDevice.enabled = true;
+            foreach(MonoBehaviour mb in xsensScripts)
+            {
+                mb.enabled = true;   
+            }
             avatarID.Value = 0;
         } else
         {
             avatar.transform.position = UnityEngine.Vector3.zero;
+            foreach(MonoBehaviour mb in xsensScripts)
+            {
+                mb.enabled = false;   
+            }
         }
     }
 
@@ -117,6 +126,12 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             // Debug.Log("This thing is " + id.Value + " and I AM the father");
             humanPose.Value = HPtoNetworkHP(temp);
 
+            if(avatarID.Value != UnityToXsensData.avatarID)
+            {
+                humanPoseHandler = new HumanPoseHandler(
+                    humanAnimators[UnityToXsensData.avatarID].avatar, 
+                    humanAnimators[UnityToXsensData.avatarID].transform);
+            }
             avatarID.Value = UnityToXsensData.avatarID;
             int enabledMesh = avatarID.Value + 0;
             for(int i = 0; i < avatarMeshes.Length; ++i)
@@ -133,6 +148,7 @@ public class XSensAnimatorStreamer : NetworkBehaviour
         {
             temp = NetworkHPtoHP(humanPose.Value);
             // Debug.Log("This thing is " + id.Value + " and I am NOT the father");
+
             humanPoseHandler.SetHumanPose(ref temp);
 
             int enabledMesh = avatarID.Value + 2;
