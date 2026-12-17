@@ -3159,63 +3159,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 651198791}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &665556706
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 665556708}
-  - component: {fileID: 665556707}
-  m_Layer: 0
-  m_Name: test
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &665556707
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 665556706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 636d9247e2318264c9ff7cca7e05e926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MvnJointAngleReader
-  listenPort: 9764
-  itemStride: 20
-  onlyCharacterId: 0
-  characterTimeout: 0.5
-  pruneStaleCharacters: 0
-  logToConsole: 0
-  logInterval: 0.5
-  showOnScreenOverlay: 0
-  _activeCharacterCount: 0
-  _packetsReceived: 0
-  _packetsParsed: 0
-  _packetsRejected: 0
-  _packetsDropped: 0
---- !u!4 &665556708
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 665556706}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.66154, y: 0.20588, z: 2.88876}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &789679105
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15562,4 +15505,3 @@ SceneRoots:
   - {fileID: 557733317}
   - {fileID: 1906473938}
   - {fileID: 1653303049}
-  - {fileID: 665556708}

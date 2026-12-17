@@ -68,7 +68,7 @@ public class XSensAnimatorStreamer : NetworkBehaviour
     [SerializeField] private MonoBehaviour xsensDevice;
     public GameObject[] avatarMeshes;
     public GameObject[] avatarMeshHeadBones;
-    public NetworkVariable<int> avatarID;
+    public NetworkVariable<int> avatarID; // mesh
     void Start()
     {
         humanPoseHandler = new HumanPoseHandler(animator.avatar, animator.transform);
@@ -118,9 +118,10 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             humanPose.Value = HPtoNetworkHP(temp);
 
             avatarID.Value = UnityToXsensData.avatarID;
+            int enabledMesh = avatarID.Value + 0;
             for(int i = 0; i < avatarMeshes.Length; ++i)
             {
-                avatarMeshes[i].SetActive(i == avatarID.Value);
+                avatarMeshes[i].SetActive(i == enabledMesh);
             }
 
             foreach(GameObject b in avatarMeshHeadBones)
@@ -134,9 +135,10 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             // Debug.Log("This thing is " + id.Value + " and I am NOT the father");
             humanPoseHandler.SetHumanPose(ref temp);
 
+            int enabledMesh = avatarID.Value + 2;
             for(int i = 0; i < avatarMeshes.Length; ++i)
             {
-                avatarMeshes[i].SetActive(i == avatarID.Value);
+                avatarMeshes[i].SetActive(i == enabledMesh);
             }
         }
     }
