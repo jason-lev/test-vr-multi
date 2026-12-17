@@ -133,10 +133,9 @@ public class XSensAnimatorStreamer : NetworkBehaviour
                     humanAnimators[UnityToXsensData.avatarID].transform);
             }
             avatarID.Value = UnityToXsensData.avatarID;
-            int enabledMesh = avatarID.Value + 0;
             for(int i = 0; i < avatarMeshes.Length; ++i)
             {
-                avatarMeshes[i].SetActive(i == enabledMesh);
+                avatarMeshes[i].SetActive(i == avatarID.Value);
             }
 
             foreach(GameObject b in avatarMeshHeadBones)
@@ -150,11 +149,10 @@ public class XSensAnimatorStreamer : NetworkBehaviour
             // Debug.Log("This thing is " + id.Value + " and I am NOT the father");
 
             humanPoseHandler.SetHumanPose(ref temp);
-
-            int enabledMesh = avatarID.Value + 2;
+            
             for(int i = 0; i < avatarMeshes.Length; ++i)
             {
-                avatarMeshes[i].SetActive(i == enabledMesh);
+                avatarMeshes[i].SetActive(i == avatarID.Value);
             }
         }
     }
