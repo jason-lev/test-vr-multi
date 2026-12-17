@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Playables;
+using System.Diagnostics;
 
 namespace Movella.Xsens
 {
@@ -56,6 +57,8 @@ namespace Movella.Xsens
 
         public int CharacterID => m_CharacterID;
 
+        public int usedCharacterID = 0;
+
         XsensClient Client
         {
             get
@@ -72,6 +75,7 @@ namespace Movella.Xsens
             base.OnValidate();
 
             m_CharacterID = Mathf.Clamp(m_CharacterID, 0, XsensConstants.MaxCharacters - 1);
+            usedCharacterID = GetCharacterID();
         }
 
         protected override void OnEnable()
@@ -148,7 +152,7 @@ namespace Movella.Xsens
             // If animator doesn't have an avatar, and we don't have a cached avatar, we have nothing to work with
             if (animator.avatar == null)
             {
-                Debug.LogError($"{nameof(XsensDevice)}: {Animator.name} is missing an avatar. An avatar is required to bind incoming Xsens data to their correct bone destinations.");
+                UnityEngine.Debug.LogError($"{nameof(XsensDevice)}: {Animator.name} is missing an avatar. An avatar is required to bind incoming Xsens data to their correct bone destinations.");
                 return false;
             }
 
@@ -186,7 +190,7 @@ namespace Movella.Xsens
                 }
                 catch (Exception e)
                 {
-                    Debug.Log($"{nameof(XsensDevice)}: Error processing [{boneID}] in the model. Exception: {e}");
+                    UnityEngine.Debug.Log($"{nameof(XsensDevice)}: Error processing [{boneID}] in the model. Exception: {e}");
                 }
             }
 
@@ -217,7 +221,7 @@ namespace Movella.Xsens
                 }
                 catch (Exception e)
                 {
-                    Debug.Log($"{nameof(XsensDevice)}: Error processing [{boneID}] in the model. Exception: {e}");
+                    UnityEngine.Debug.Log($"{nameof(XsensDevice)}: Error processing [{boneID}] in the model. Exception: {e}");
                 }
             }
 
@@ -282,7 +286,7 @@ namespace Movella.Xsens
 
                 client.FrameRate = TakeRecorder.FrameRate;
 
-                var frame = client.GetFrame(m_CharacterID);
+                var frame = client.GetFrame(usedCharacterID);
 
                 if (frame.SegmentCount == 0)
                     frame = m_PreviousFrame;
@@ -294,7 +298,7 @@ namespace Movella.Xsens
 
         bool OnFrameDataReceivedAsync(int characterID, FrameData frame)
         {
-            if (SyncBuffer.IsSynchronized && characterID == m_CharacterID)
+            if (SyncBuffer.IsSynchronized && characterID == usedCharacterID)
             {
                 // Timecode steps backwards on things like a looping animation
                 if (frame.TC < m_PreviousFrame.TC)
@@ -330,8 +334,17 @@ namespace Movella.Xsens
             }
         }
 
+        int GetCharacterID()
+        {
+            // UnityEngine.Debug.Log(UnityToXsensData.characterID);
+            return UnityToXsensData.characterID;
+            // return CharacterID;
+        }
+
         protected override void LiveUpdate()
         {
+            // usedCharacterID = UnityToXsensData.characterID; // insert global variable!!!
+            usedCharacterID = GetCharacterID();
             base.LiveUpdate();
 
             for (int i = 0; i < m_Props.Length; ++i)
@@ -519,7 +532,7 @@ namespace Movella.Xsens
             }
             catch (Exception e)
             {
-                Debug.LogError(e);
+                UnityEngine.Debug.LogError(e);
             }
             finally
             {

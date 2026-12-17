@@ -6,7 +6,8 @@
         "Unity.LiveCapture.Editor",
         "Unity.LiveCapture",
         "Unity.LiveCapture.Mocap",
-        "Unity.LiveCapture.Mocap.Editor"
+        "Unity.LiveCapture.Mocap.Editor",
+        "XsensHack"
     ],
     "includePlatforms": [
         "Editor"

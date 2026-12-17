@@ -3,11 +3,12 @@ using Unity.Netcode;
 using System.Security.Cryptography;
 using System;
 using Movella.Xsens.Editor;
+using System.Numerics;
 
 public struct NetworkHumanPose : INetworkSerializable, IEquatable<NetworkHumanPose>
 {
-    public Vector3 bodyPosition;
-    public Quaternion bodyRotation;
+    public UnityEngine.Vector3 bodyPosition;
+    public UnityEngine.Quaternion bodyRotation;
     public float[] muscles; // Note: Netcode requires fixed or known-size arrays for performance, or manual loop writing
 
     public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
@@ -65,6 +66,9 @@ public class XSensAnimatorStreamer : NetworkBehaviour
     public NetworkVariable<ulong> id;
     public GameObject avatar;
     [SerializeField] private MonoBehaviour xsensDevice;
+    public GameObject[] avatarMeshes;
+    public GameObject[] avatarMeshHeadBones;
+    public NetworkVariable<int> avatarID;
     void Start()
     {
         humanPoseHandler = new HumanPoseHandler(animator.avatar, animator.transform);
@@ -74,9 +78,10 @@ public class XSensAnimatorStreamer : NetworkBehaviour
         {
             id.Value = NetworkObject.NetworkObjectId;
             xsensDevice.enabled = true;
+            avatarID.Value = 0;
         } else
         {
-            avatar.transform.position = Vector3.zero;
+            avatar.transform.position = UnityEngine.Vector3.zero;
         }
     }
 
@@ -109,13 +114,30 @@ public class XSensAnimatorStreamer : NetworkBehaviour
         if(IsOwner)
         {
             humanPoseHandler.GetHumanPose(ref temp);
-            Debug.Log("This thing is " + id.Value + " and I AM the father");
+            // Debug.Log("This thing is " + id.Value + " and I AM the father");
             humanPose.Value = HPtoNetworkHP(temp);
+
+            avatarID.Value = UnityToXsensData.avatarID;
+            for(int i = 0; i < avatarMeshes.Length; ++i)
+            {
+                avatarMeshes[i].SetActive(i == avatarID.Value);
+            }
+
+            foreach(GameObject b in avatarMeshHeadBones)
+            {
+                b.transform.localScale = new UnityEngine.Vector3 (0,0,0);
+                // UnityEngine.Debug.Log("ZERO");
+            }
         } else
         {
             temp = NetworkHPtoHP(humanPose.Value);
-            Debug.Log("This thing is " + id.Value + " and I am NOT the father");
+            // Debug.Log("This thing is " + id.Value + " and I am NOT the father");
             humanPoseHandler.SetHumanPose(ref temp);
+
+            for(int i = 0; i < avatarMeshes.Length; ++i)
+            {
+                avatarMeshes[i].SetActive(i == avatarID.Value);
+            }
         }
     }
 }
